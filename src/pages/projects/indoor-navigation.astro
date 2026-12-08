@@ -1,0 +1,61 @@
+---
+import MainGridLayout from '../../layouts/MainGridLayout.astro';
+
+const projectTitle = {
+  zh: '面向视障用户的跨平台 AR 室内导航',
+  en: 'Cross-Platform AR Indoor Navigation for Visually Impaired Users',
+};
+const projectParagraphs = [
+  {
+    zh: '这项南方科技大学创新实践课题由 Jiang Liu 教授指导，探索如何将室内视觉定位与增强现实交互结合，为视障用户提供更直观的空间引导。系统通过照片匹配建筑三维地图，再将门牌与路线叠加到手机相机画面中。我主要负责移动端界面、导航交互，以及后续的跨设备适配与实地验证。',
+    en: 'Advised by Prof. Jiang Liu at SUSTech, this innovation practice project explores how visual localization and augmented reality can support indoor wayfinding for visually impaired users. The system matches photos to a 3D building map and overlays room labels and routes on the camera view. My work focuses on the mobile interface, navigation interaction, cross-device adaptation, and field evaluation.',
+  },
+  {
+    zh: '2026 年 1–3 月，我作为核心成员和前端开发者，设计并实现了原版华为 ARCore 应用的横屏界面，将拍照定位、目的地选择、三维路线和语音交互整合到同一操作流程，并开发高对比度显示、面向不同视觉需求的辅助模式及开发者调试视图。',
+    en: 'From January to March 2026, I served as a core member and frontend developer, designing and implementing the original Huawei/ARCore landscape interface. I brought photo localization, destination selection, 3D routes, and voice interaction into a unified workflow, with high-contrast views, assistive modes for different visual needs, and developer diagnostics.',
+  },
+  {
+    zh: '2026 年 9–12 月，我进一步探索不依赖 ARCore 的 Android 方案，在小米 15S Pro 上接入 OpenVINS 原生视觉惯性跟踪。通过相机与 IMU 标定、传感器数据采集和回放诊断，将本地运动估计与原有 HLoc 照片定位后端衔接，完成手机坐标与建筑地图的对齐，并尽量保留原版操作方式。',
+    en: 'From September to December 2026, I explored an Android implementation without ARCore by integrating native OpenVINS visual–inertial tracking on the Xiaomi 15S Pro. Through camera–IMU calibration, sensor capture, and replay diagnostics, I connected local motion estimates to the existing HLoc photo-localization backend and aligned the phone’s local coordinates with the building map while retaining the original interaction flow.',
+  },
+  {
+    zh: '围绕实际行走中的导航体验，我实现了结合当前位置与走廊连通关系的动态路线更新，并改进横移、后退、转身及跟踪中断后的恢复逻辑。通过单元测试、记录回放与走廊真机测试核对路线行为，已观察到重新定位后恢复路线的过程；同时实现独立于语音播放的方向与转弯字幕，便于无声调试。',
+    en: 'To support navigation while walking, I implemented dynamic route updates based on the current position and corridor connectivity, and refined behavior during lateral movement, backtracking, turns, and tracking recovery. I checked route behavior through unit tests, recorded-session replay, and on-device corridor trials, including observed route recovery after relocalization. I also implemented heading and turn captions independent of audio playback for silent debugging.',
+  },
+  {
+    zh: '在 iOS 端，我使用 SwiftUI、ARKit 和 RealityKit 编写原型模块，衔接相机位姿、HLoc 定位、地图对齐与三维路线，并移植语音和无障碍相关交互。当前小米版本已进入实地迭代，iOS 原型仍待 iPhone 真机验证；持续跟踪稳定性和路线贴地精度是后续评估重点。',
+    en: 'For iOS, I developed prototype modules in SwiftUI, ARKit, and RealityKit to connect camera poses, HLoc localization, map alignment, and 3D routing, alongside voice and accessibility interactions. The Xiaomi version is undergoing field iteration, while the iOS prototype awaits iPhone validation. Continuous tracking stability and route-to-floor alignment remain priorities for evaluation.',
+  },
+  {
+    zh: '为将系统扩展到新的楼层，我还整理了从走廊视频抽帧、特征匹配到 SfM 三维重建的建图流程，并使用独立视频核验定位结果。新场景实验重点检查重复走廊中的误匹配和地图连通性，在几何核验通过前不替换现有导航地图。',
+    en: 'To extend the system to additional floors, I also organized a mapping workflow from corridor video frames through feature matching and SfM reconstruction, with a separate video for localization checks. New-scene experiments focus on mismatches in repetitive corridors and map connectivity; candidate maps are kept separate from the existing navigation map until their geometry is verified.',
+  },
+];
+---
+<MainGridLayout title="Indoor Navigation"><div class="detail-wrapper text-90"><a class="back-link" href="/projects/" data-label="← Back to projects" data-zh="← 返回项目">← Back to projects</a><article id="indoor-navigation" class="card-base project-detail" data-project-tags="android arcore openvins hloc ios arkit realitykit sfm accessibility" data-pagefind-body aria-labelledby="indoor-navigation-title">
+  <div class="featured-project-content blank-project-copy">
+    <h3 id="indoor-navigation-title" data-label={projectTitle.en} data-zh={projectTitle.zh}>{projectTitle.en}</h3>
+    {projectParagraphs.map(({ en, zh }) => <p class="project-description" data-label={en} data-zh={zh}>{en}</p>)}
+    <p class="demo-note" data-label="Field-test screenshots will be added." data-zh="后续将补充实测演示图。">Field-test screenshots will be added.</p>
+  </div>
+</article></div></MainGridLayout>
+<style>
+  .brain-tumor-project { display: block; scroll-margin-top: 90px; }
+  .research-meta, .research-tags { display: flex; flex-wrap: wrap; gap: 10px; color: var(--primary); }
+  .research-meta { font-size: 13px; margin-bottom: 16px; align-items: center; }
+  .status, .research-tags li { background: var(--btn-regular-bg); padding: 5px 10px; border-radius: 6px; }
+  h2 { font-size: 25px; font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+  .brain-tumor-project p { line-height: 1.95; margin-top: 12px; }
+  .research-tags { list-style: none; padding: 0; margin: 22px 0; font-size: 12px; }
+  .paper-note { border-top: 1px solid var(--line-divider); padding-top: 20px; }
+  .paper-note h3 { color: var(--primary); font-weight: 600; }
+  .research-note { font-size: 13px; opacity: .8; }
+</style>
+
+<style>
+.detail-wrapper{min-width:0}.back-link{display:inline-block;margin:4px 0 18px;color:var(--primary)}.project-detail{padding:28px;display:block}.project-detail h3{font-size:26px;font-weight:600;line-height:1.5;margin-bottom:20px}.project-detail p{line-height:1.95;margin:16px 0}.project-detail .blank-project-media{margin-top:28px;min-height:0}.project-detail figure{margin:22px 0}.project-detail img{width:100%;height:auto;border-radius:12px}.project-detail figcaption{font-size:13px;line-height:1.7;opacity:.75;margin-top:10px}@media(max-width:639px){.project-detail{padding:22px}}
+</style>
+
+<style>
+  .project-detail .demo-note { font-size: 13px; margin-top: 24px; }
+</style>

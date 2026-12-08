@@ -1,0 +1,64 @@
+---
+import MainGridLayout from '../layouts/MainGridLayout.astro';
+import { personalProfile } from '../data/profile';
+const selectedWork = [
+  {
+    title: { zh: '脑肿瘤 MRI 分类', en: 'Brain Tumor MRI Classification' },
+    zh: '独立实现多尺度视觉 Transformer，完成对比与消融实验，并开展后续优化和复现归档。相关论文已获 DCSSE 2026 录用。',
+    en: 'I implemented a multi-scale Vision Transformer, conducted baseline and ablation experiments, and followed up with optimization and reproducibility archiving. The associated paper was accepted at DCSSE 2026.',
+    href: '/projects/brain-tumor/',
+  },
+  {
+    title: { zh: '面向视障用户的室内导航', en: 'Accessible Indoor Navigation' },
+    zh: '开发 AR 室内导航界面与辅助交互，接入 OpenVINS 进行小米端适配与走廊实测，并使用 ARKit 编写 iOS 原型模块。',
+    en: 'I developed AR navigation interfaces and assistive interactions, integrated OpenVINS for Xiaomi adaptation and corridor trials, and wrote iOS prototype modules using ARKit.',
+    href: '/projects/indoor-navigation/',
+  },
+];
+const destinations = [
+  { n: '01', en: 'About Me', zh: '关于我', href: '/about/', description: { en: 'Education, experience, and the work behind my interests.', zh: '教育背景、研究经历，以及我的学习与实践。' } },
+  { n: '02', en: 'Projects', zh: '项目', href: '/projects/', description: { en: 'Explore my implementations, experiments, and project details.', zh: '了解具体的技术实现、实验过程与项目成果。' } },
+];
+---
+<MainGridLayout title="Home" description="Yuhan Pan, a Computer Science and Technology undergraduate at SUSTech, interested in computer vision, assistive navigation, and embodied intelligence. Expected graduation: June 2028.">
+  <div class="personal-home" data-personal-home data-pagefind-body>
+    <section class="card-base home-intro onload-animation text-90" aria-labelledby="home-name">
+      <p class="home-eyebrow" data-label="PERSONAL HOMEPAGE">PERSONAL HOMEPAGE</p>
+      <div class="home-identity">
+        <img class="home-mobile-avatar" src="/images/yuhan-avatar.webp" alt="Yuhan Pan" width="76" height="76" />
+        <div class="home-identity-copy">
+          <h1 id="home-name">{personalProfile.name}</h1>
+          <p class="home-affiliation" data-label={personalProfile.university.en} data-zh={personalProfile.university.zh}>{personalProfile.university.en}</p>
+          <p class="home-degree" data-label={personalProfile.degree.en} data-zh={personalProfile.degree.zh}>{personalProfile.degree.en}</p>
+          <p class="home-graduation" data-label={personalProfile.graduation.en} data-zh={personalProfile.graduation.zh}>{personalProfile.graduation.en}</p>
+        </div>
+      </div>
+      <nav class="home-contact" aria-label="Contact and CV">
+        <a href="mailto:yuhanpan@berkeley.edu" title="yuhanpan@berkeley.edu" data-label="Berkeley email" data-zh="伯克利邮箱">Berkeley email</a>
+        <a href="mailto:12412302@sustech.mail.edu.cn" title="12412302@sustech.mail.edu.cn" data-label="SUSTech email" data-zh="南科大邮箱">SUSTech email</a>
+        <a class="home-contact-cv" href="/about/#education" data-label="CV overview →" data-zh="简历概览 →">CV overview →</a>
+      </nav>
+      <div class="home-interests">
+        {personalProfile.interests.map(({ en, zh }) => <span data-label={en} data-zh={zh}>{en}</span>)}
+      </div>
+      <p class="home-research-intro" data-label={personalProfile.introduction.en} data-zh={personalProfile.introduction.zh}>{personalProfile.introduction.en}</p>
+      <a class="home-research-link" href="/research/" data-label="Research & publications →" data-zh="研究与论文概览 →">Research & publications →</a>
+    </section>
+    <section class="card-base home-selected-work text-90" aria-labelledby="selected-work-heading">
+      <h2 id="selected-work-heading" data-label="Selected work" data-zh="近期研究与实践">Selected work</h2>
+      {selectedWork.map(work => <article>
+        <h3><a href={work.href} data-label={work.title.en} data-zh={work.title.zh}>{work.title.en}</a></h3>
+        <p data-label={work.en} data-zh={work.zh}>{work.en}</p>
+        <a class="home-work-link" href={work.href} data-label="View project →" data-zh="查看项目 →">View project →</a>
+      </article>)}
+    </section>
+    <section class="home-destinations" aria-label="Explore the website">
+      {destinations.map(({ n, en, zh, href, description }) => <a class="card-base home-destination" href={href}>
+        <span class="home-destination-symbol">{n}</span>
+        <h2 data-label={en} data-zh={zh}>{en}</h2>
+        <p data-label={description.en} data-zh={description.zh}>{description.en}</p>
+        <span class="home-destination-arrow">↗</span>
+      </a>)}
+    </section>
+  </div>
+</MainGridLayout>

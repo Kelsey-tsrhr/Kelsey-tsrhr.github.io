@@ -1,0 +1,8 @@
+---
+import Profile from './Profile.astro';
+import type { MarkdownHeading } from 'astro';
+interface Props { class?: string; headings?: MarkdownHeading[]; }
+---
+<div id="sidebar" class:list={[Astro.props.class, 'w-full']}>
+  <div class="sidebar-profile flex flex-col w-full"><Profile /></div>
+</div>

@@ -1,0 +1,30 @@
+---
+import { Icon } from 'astro-icon/components';
+const emails = [
+  { address: 'yuhanpan@berkeley.edu', en: 'Berkeley email', zh: '伯克利邮箱' },
+  { address: '12412302@sustech.mail.edu.cn', en: 'SUSTech email', zh: '南科大邮箱' },
+];
+---
+<div class="card-base p-3" data-profile-contacts>
+ <a href="/about/" aria-label="About Me" class="block mb-3"><img class="profile-portrait" src="/images/yuhan-portrait.webp" alt="Yuhan Pan — illustrated portrait" width="640" height="800" /></a>
+ <div class="px-2"><div class="profile-identity"><p class="profile-name">Yuhan Pan</p><p data-label="Computer Science · SUSTech" data-zh="计算机科学与技术 · 南方科技大学">Computer Science · SUSTech</p></div>
+ <nav class="profile-contact-links" aria-label="Contact links">
+ <a href="https://github.com/Kelsey-tsrhr" target="_blank" rel="noopener noreferrer" class="btn-regular rounded-lg profile-contact-link" aria-label="GitHub: Kelsey-tsrhr"><Icon name="fa6-brands:github"/><span>GitHub</span></a>
+ <button type="button" class="btn-regular rounded-lg profile-contact-link" data-wechat-open aria-haspopup="dialog" aria-controls="profile-wechat-dialog" aria-expanded="false"><Icon name="fa6-brands:weixin"/><span data-label="WeChat">WeChat</span></button>
+ {emails.map(({ address, en, zh }) => <a href={`mailto:${address}`} class="btn-regular rounded-lg profile-email-link" title={address}>
+   <span class="profile-email-label"><Icon name="fa6-solid:envelope" /><span data-label={en} data-zh={zh}>{en}</span></span>
+   <span class="profile-email-address">{address}</span>
+ </a>)}
+ </nav></div>
+</div>
+<dialog id="profile-wechat-dialog" class="profile-wechat-dialog" aria-labelledby="profile-wechat-title"><div class="profile-wechat-heading"><h2 id="profile-wechat-title" data-label="WeChat">WeChat</h2><button data-wechat-close aria-label="Close">×</button></div><p class="profile-wechat-id" style="padding:24px 8px;text-align:center;font-size:20px;user-select:all">P18344589398</p><p style="text-align:center" data-label="Select the ID to copy it and add me on WeChat." data-zh="选中微信号即可复制，在微信中搜索添加。">Select the ID to copy it and add me on WeChat.</p></dialog>
+
+
+<style>
+  .profile-email-link { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; padding: 11px 12px; color: color-mix(in srgb, var(--primary) 60%, #142236); }
+  :global(.dark) .profile-email-link { color: var(--primary); }
+  .profile-email-label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.5; }
+  .profile-email-label :global(svg) { width: 15px; height: 15px; flex-shrink: 0; }
+  .profile-email-address { max-width: 100%; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; user-select: text; }
+  .profile-email-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+</style>

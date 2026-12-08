@@ -1,0 +1,43 @@
+---
+import MainGridLayout from '../../layouts/MainGridLayout.astro';
+import { brainTumorParagraphs, brainTumorPublication } from '../../data/brainTumor';
+import BrainTumorLinks from '../../components/BrainTumorLinks.astro';
+
+---
+<MainGridLayout title="Brain Tumor MRI Classification"><div class="detail-wrapper text-90"><a class="back-link" href="/projects/" data-label="← Back to projects" data-zh="← 返回项目">← Back to projects</a><article id="brain-tumor" class="card-base project-detail brain-tumor-project" data-project-tags="pytorch vision-transformer mri" data-pagefind-body aria-labelledby="tumor-heading"><div class="featured-project-content blank-project-copy">
+      <div class="research-meta">
+        <span>2026.08 – 2026.10</span>
+        <span data-label="Independent Researcher" data-zh="独立研究">Independent Researcher</span>
+        <span class="status" data-label="DCSSE 2026 · Accepted" data-zh="DCSSE 2026 · 已录用">DCSSE 2026 · Accepted</span>
+      </div>
+      <h2 id="tumor-heading" data-label="Brain Tumor MRI Classification with Multi-Scale Vision Transformers" data-zh="基于多尺度视觉 Transformer 的脑肿瘤 MRI 分类">Brain Tumor MRI Classification with Multi-Scale Vision Transformers</h2>
+      <BrainTumorLinks />
+      {brainTumorParagraphs.map(({ en, zh }) => <p data-label={en} data-zh={zh}>{en}</p>)}
+      <ul class="research-tags" aria-label="Technologies">
+        {['PyTorch', 'Torchvision', 'Vision Transformer', 'MRI'].map(tag => <li>{tag}</li>)}
+      </ul>
+      <div class="paper-note">
+        <h3 data-label="Related paper" data-zh="相关论文">Related paper</h3>
+        <p class="paper-title" lang="en">{brainTumorPublication.title}</p>
+        <p>{brainTumorPublication.author}</p>
+        <p class="paper-status" data-label="Accepted at DCSSE 2026." data-zh="已获 DCSSE 2026 录用。">Accepted at DCSSE 2026.</p>
+      </div>
+    </div></article></div></MainGridLayout>
+<style>
+  .detail-wrapper { --project-accent: color-mix(in srgb, var(--primary) 60%, #142236); }
+  :global(.dark) .detail-wrapper { --project-accent: var(--primary); }
+  .brain-tumor-project { display: block; scroll-margin-top: 90px; }
+  .research-meta, .research-tags { display: flex; flex-wrap: wrap; gap: 10px; color: var(--project-accent); }
+  .research-meta { font-size: 13px; margin-bottom: 16px; align-items: center; }
+  .status, .research-tags li { background: var(--btn-regular-bg); padding: 5px 10px; border-radius: 6px; }
+  h2 { font-size: 25px; font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+  .brain-tumor-project p { line-height: 1.95; margin-top: 12px; }
+  .research-tags { list-style: none; padding: 0; margin: 22px 0; font-size: 12px; }
+  .paper-note { border-top: 1px solid var(--line-divider); padding-top: 20px; }
+  .paper-note h3 { color: var(--project-accent); font-weight: 600; }
+  .back-link { color: var(--project-accent); }
+</style>
+
+<style>
+.detail-wrapper{min-width:0}.back-link{display:inline-block;margin:4px 0 18px;color:var(--primary)}.project-detail{padding:28px;display:block}.project-detail h3{font-size:26px;font-weight:600;line-height:1.5;margin-bottom:20px}.project-detail p{line-height:1.95;margin:16px 0}.project-detail .blank-project-media{margin-top:28px;min-height:0}.project-detail figure{margin:22px 0}.project-detail img{width:100%;height:auto;border-radius:12px}.project-detail figcaption{font-size:13px;line-height:1.7;opacity:.75;margin-top:10px}@media(max-width:639px){.project-detail{padding:22px}}
+</style>

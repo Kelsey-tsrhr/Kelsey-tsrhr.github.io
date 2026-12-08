@@ -1,0 +1,30 @@
+---
+import MainGridLayout from '../layouts/MainGridLayout.astro';
+const projects = [
+ {id:'indoor-navigation',en:'Accessible AR Indoor Navigation',zh:'面向视障用户的 AR 室内导航',description:'Mobile AR interfaces, visual–inertial tracking, and dynamic indoor routing: from the original Huawei app to Xiaomi field tests and an iOS prototype.',summary:'结合移动端 AR 交互、视觉惯性跟踪与动态路线规划，从原版华为界面开发拓展到小米实地测试和 iOS 原型。',tags:['ARCore','OpenVINS','HLoc','ARKit'],image:''},
+ {id:'brain-tumor',en:'Brain Tumor MRI Classification',zh:'脑肿瘤 MRI 分类研究',description:'Multi-scale ViT for brain MRI classification; 95.19% test accuracy in a final-fusion-head follow-up. Paper accepted at DCSSE 2026.',summary:'多尺度 ViT 脑部 MRI 分类；后续实验最终融合头测试准确率 95.19%，相关论文已获 DCSSE 2026 录用。',tags:['PyTorch','Vision Transformer','MRI'],image:''}
+];
+---
+<MainGridLayout title="Projects">
+ <div class="project-index" data-pagefind-body>
+  <header class="card-base projects-header"><p data-label="THINGS I BUILD" data-zh="研究与实践">THINGS I BUILD</p><h1 data-label="Projects" data-zh="项目">Projects</h1><p data-label="Selected work in computer vision and accessible technology." data-zh="计算机视觉与无障碍技术方向的研究和实践。">Selected work in computer vision and accessible technology.</p></header>
+  <div class="project-cards">{projects.map(p=><a id={p.id} class="card-base project-card" href={`/projects/${p.id}/`}>
+   {p.image ? <img class="project-cover" src={p.image} alt="AR indoor navigation interface" width="1122" height="540" loading="lazy"/> : p.id === 'brain-tumor' ? <div class="research-cover" aria-hidden="true"><span>MULTI-SCALE VISION</span><div class="scale-blocks"><i></i><i></i><i></i></div><strong>MRI</strong></div> : null}
+   <div class="project-card-copy"><h2 data-label={p.en} data-zh={p.zh}>{p.en}</h2><p data-label={p.description} data-zh={p.summary}>{p.description}</p><ul>{p.tags.map(tag=><li>{tag}</li>)}</ul><span class="project-read-more" data-label="View project →" data-zh="查看详情 →">View project →</span></div>
+  </a>)}</div>
+ </div>
+</MainGridLayout>
+<style>
+.projects-header{padding:28px;margin-bottom:22px}.projects-header>p:first-child{font-size:12px;letter-spacing:.12em;color:var(--primary)}h1{font-size:30px;font-weight:600;margin:8px 0} .projects-header>p:last-child{opacity:.7;line-height:1.7}.project-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.project-card{display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;scroll-margin-top:90px}.project-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #00000012}.project-card:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.project-cover,.research-cover{width:100%;height:190px;object-fit:cover}.research-cover{background:linear-gradient(135deg,#e5e5ff,#d3e9ef);color:#454568;display:flex;align-items:center;justify-content:center;gap:18px;position:relative}.research-cover>span{position:absolute;top:20px;left:22px;font-size:10px;letter-spacing:.15em}.research-cover strong{font-size:36px;font-weight:500}.scale-blocks{display:flex;align-items:center;gap:7px}.scale-blocks i{border:2px solid #727698;border-radius:6px;width:22px;height:22px}.scale-blocks i:nth-child(2){width:34px;height:34px}.scale-blocks i:nth-child(3){width:48px;height:48px}.project-card-copy{padding:24px;display:flex;flex:1;flex-direction:column}h2{font-size:21px;font-weight:600;line-height:1.5}.project-card-copy>p{font-size:15px;line-height:1.8;opacity:.75;margin:12px 0 18px}ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin-bottom:24px}li{font-size:11px;color:var(--primary);background:var(--btn-regular-bg);border-radius:6px;padding:4px 8px}.project-read-more{color:var(--primary);font-size:14px;margin-top:auto}@media(max-width:767px){.project-cards{grid-template-columns:1fr}.project-cover,.research-cover{height:200px}}
+.project-index{--project-text:#202938;--project-muted:#4b5563;--project-accent:#4338a0;--project-tag:#eeedf8;color:var(--project-text)}
+:global(.dark) .project-index{--project-text:#f1f5f9;--project-muted:#cbd5e1;--project-accent:#c4b5fd;--project-tag:#353047}
+.project-card,.project-card:hover{color:var(--project-text)}
+.projects-header h1,.project-card h2{color:var(--project-text)}
+.projects-header>p:last-child,.project-card-copy>p{color:var(--project-muted);opacity:1}
+.projects-header>p:first-child,.project-read-more{color:var(--project-accent)}
+.project-card li{color:var(--project-accent);background:var(--project-tag);font-size:12px}
+.project-card{border:1px solid var(--line-divider)}
+:global(.dark) .research-cover{background:linear-gradient(135deg,#31364e,#253e48);color:#edf2ff}
+:global(.dark) .scale-blocks i{border-color:#b6c6e5}
+</style>
+

@@ -35,7 +35,7 @@ const introZh = `你好，我是 Yuhan Pan，南方科技大学计算机科学�
     <h1 data-label="About Me" data-zh="关于我">About Me</h1>
     <p class="about-intro" data-label={introEn} data-zh={introZh}>{introEn}</p>
     <p class="about-intro" data-label="In Spring 2027, I will join the CDS program at the University of California, Berkeley." data-zh="2027 年春季，我将赴加州大学伯克利分校参加 CDS 项目。">In Spring 2027, I will join the CDS program at the University of California, Berkeley.</p>
-    <p><a class="link" href="/projects/" data-label="Explore my projects →" data-zh="查看我的项目 →">Explore my projects →</a></p>
+    <p><a class="link" href="/projects/" data-label="Explore my research & projects →" data-zh="查看我的研究与项目 →">Explore my research & projects →</a></p>
     {sections.map(({id, en, zh, items}) => <section id={id} class="notebook-section">
       <h2 data-label={en} data-zh={zh}>{en}</h2>
       {items.map(([titleEn, titleZh, date, enText, zhText]) => <article class="resume-entry">

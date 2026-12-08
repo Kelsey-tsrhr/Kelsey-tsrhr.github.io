@@ -25,8 +25,8 @@ pnpm exec astro preview
 - Shared profile: `src/data/profile.ts`
 - Homepage: `src/pages/index.astro`
 - About Me and education: `src/pages/about.astro`
-- Research overview: `src/pages/research.astro`
-- Project cards: `src/pages/projects.astro`
+- Research & Projects cards: `src/pages/projects.astro`
+- Legacy Research URL redirects to the merged overview: `src/pages/research.astro`
 - Project details: `src/pages/projects/`
 - MRI publication and text: `src/data/brainTumor.ts`
 - Profile contacts: `src/components/widget/Profile.astro`

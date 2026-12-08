@@ -17,7 +17,7 @@ const selectedWork = [
 ];
 const destinations = [
   { n: '01', en: 'About Me', zh: '关于我', href: '/about/', description: { en: 'Education, experience, and the work behind my interests.', zh: '教育背景、研究经历，以及我的学习与实践。' } },
-  { n: '02', en: 'Projects', zh: '项目', href: '/projects/', description: { en: 'Explore my implementations, experiments, and project details.', zh: '了解具体的技术实现、实验过程与项目成果。' } },
+  { n: '02', en: 'Research & Projects', zh: '研究与项目', href: '/projects/', description: { en: 'Explore my implementations, experiments, and project details.', zh: '了解具体的技术实现、实验过程与项目成果。' } },
 ];
 ---
 <MainGridLayout title="Home" description="Yuhan Pan, a Computer Science and Technology undergraduate at SUSTech, interested in computer vision, assistive navigation, and embodied intelligence. Expected graduation: June 2028.">
@@ -42,7 +42,7 @@ const destinations = [
         {personalProfile.interests.map(({ en, zh }) => <span data-label={en} data-zh={zh}>{en}</span>)}
       </div>
       <p class="home-research-intro" data-label={personalProfile.introduction.en} data-zh={personalProfile.introduction.zh}>{personalProfile.introduction.en}</p>
-      <a class="home-research-link" href="/research/" data-label="Research & publications →" data-zh="研究与论文概览 →">Research & publications →</a>
+      <a class="home-research-link" href="/projects/" data-label="Research & Projects →" data-zh="研究与项目 →">Research & Projects →</a>
     </section>
     <section class="card-base home-selected-work text-90" aria-labelledby="selected-work-heading">
       <h2 id="selected-work-heading" data-label="Selected work" data-zh="近期研究与实践">Selected work</h2>

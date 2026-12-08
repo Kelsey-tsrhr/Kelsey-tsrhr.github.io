@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
  toc:{enable:true,depth:2},favicon:[]
 };
 export const navBarConfig: NavBarConfig = {links:[
- {name:'Home',url:'/'},{name:'Research',url:'/research/'},{name:'Projects',url:'/projects/'},{name:'About Me',url:'/about/'}
+ {name:'Home',url:'/'},{name:'Research & Projects',url:'/projects/'},{name:'About Me',url:'/about/'}
 ]};
 export const profileConfig: ProfileConfig = {avatar:'/images/yuhan-avatar.webp',name:'Yuhan Pan',bio:'Computer Science and Technology · SUSTech',links:[]};
 export const licenseConfig: LicenseConfig = {enable:false,name:'CC BY-NC-SA 4.0',url:'https://creativecommons.org/licenses/by-nc-sa/4.0/'};

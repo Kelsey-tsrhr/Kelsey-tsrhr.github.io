@@ -3,7 +3,7 @@ export const brainTumorPublication = {
   title: "Multi-Scale Progressive Fusion Network for Brain Tumor MRI Classification",
   author: "Yuhan Pan",
   pdfUrl: "/papers/brain-tumor-mspfnet.pdf",
-  codeUrl: "https://github.com/Kelsey-tsrhr/brain-tumor-mri-classification",
+  codeUrl: "https://github.com/Kelsey-tsrhr/brain-tumor-multiscale-vit",
 };
 
 export const brainTumorParagraphs = [

@@ -1,57 +1,41 @@
 ---
 import MainGridLayout from '../layouts/MainGridLayout.astro';
-import { personalProfile } from '../data/profile';
-const sections = [
-  { id: 'education', en: 'Education', zh: '教育背景', items: [
-    ['Southern University of Science and Technology (SUSTech)', '南方科技大学', '2024.09 – 2028.06', 'B.S. in Computer Science and Technology, expected June 2028. GPA: 3.85/4.0; average: 91.71/100.', '计算机科学与技术本科在读，预计 2028 年 6 月毕业。GPA：3.85/4.0；平均分：91.71/100。']
-  ] },
-  { id: 'research-experience', en: 'Research & Project Experience', zh: '研究与项目经历', items: [
-    ['Brain Tumor MRI Classification', '脑肿瘤 MRI 分类研究', '2026', 'As an independent researcher, I built a multi-scale Vision Transformer pipeline using PyTorch and Torchvision. I conducted baseline comparisons and ablation experiments, analyzed the results, and wrote the associated paper on four-class brain MRI classification.', '独立开展多尺度视觉 Transformer 脑肿瘤 MRI 分类研究，使用 PyTorch 和 Torchvision 实现模型，完成四分类任务的对比实验、消融实验与结果分析，并撰写相关论文。'],
-    ['RoboMaster · Team ARTINX', 'RoboMaster · ARTINX 战队', '2024.09 – 2025.08', 'As a core team member advised by Prof. Liangming Chen, I worked on Kalman-filter-based target tracking and a vision framework combining contour analysis with neural networks. As the primary robot operator in national competitions, I used match feedback to improve interaction logic and response latency.', '在 Liangming Chen 教授指导下，作为核心成员参与基于卡尔曼滤波的目标跟踪，以及结合轮廓分析与神经网络的视觉方案。担任全国赛主操作手，根据比赛反馈改进人机交互逻辑和算法响应延迟。'],
-    ['AR Indoor Navigation · Original Android Interface', 'AR 室内导航 · 原版 Android 界面', '2026.01 – 2026.03', 'As a core member and frontend developer advised by Prof. Jiang Liu, I designed and implemented the landscape Huawei/ARCore interface for visually impaired users, integrating photo localization, destination selection, camera-view 3D routes and room labels, voice interaction, high-contrast modes, and developer diagnostics.', '在 Jiang Liu 教授指导下，作为核心成员和前端开发者，设计并实现面向视障用户的华为 ARCore 横屏界面，整合拍照定位、目的地选择、相机画面中的三维路线与门牌、语音交互、高对比度模式及开发者调试视图。'],
-    ['AR Indoor Navigation · Xiaomi & iOS Adaptation', 'AR 室内导航 · 小米与 iOS 适配', '2026.09 – 2026.12', 'Integrated native OpenVINS tracking with the existing HLoc backend for the Xiaomi 15S Pro without ARCore, including camera–IMU calibration, map alignment, dynamic corridor routing, and tracking-loss recovery. Conducted device and replay tests, implemented navigation captions, and wrote iOS prototype modules using SwiftUI, ARKit, and RealityKit. Also prepared and evaluated video-based reconstruction of a new floor map.', '在不依赖 ARCore 的小米 15S Pro 上接入 OpenVINS 原生跟踪与原有 HLoc 后端，完成相机–IMU 标定、地图对齐、动态走廊路线和跟踪恢复的开发与真机、回放测试。实现导航字幕，并使用 SwiftUI、ARKit 和 RealityKit 编写 iOS 原型模块。同时整理视频建图流程并核验新楼层的重建结果。'],
-    ['Smartphone Battery Life & Thermal Modeling', '智能手机续航与热模型', '2026.02', 'For MCM 2026 Problem A, I programmed a coupled electrical–thermal simulation in Python with an RK45 solver. I also implemented parameter fitting using NASA battery data and Monte Carlo sensitivity analysis.', '在 2026 年美国大学生数学建模竞赛 A 题中负责程序开发，使用 Python 构建电路与热网络耦合模型，以 RK45 求解动态过程，并完成基于 NASA 电池数据的参数拟合和蒙特卡洛敏感性分析。']
-  ] },
-  { id: 'publications', en: 'Publications', zh: '论文', items: [
-    ['Multi-Scale Progressive Fusion Network for Brain Tumor MRI Classification', 'Multi-Scale Progressive Fusion Network for Brain Tumor MRI Classification', '2026', 'Yuhan Pan. Accepted at the 2026 International Conference on Database, Cyber Security and Software Engineering (DCSSE 2026).', 'Yuhan Pan。已获 2026 International Conference on Database, Cyber Security and Software Engineering（DCSSE 2026）录用。']
-  ] },
-  { id: 'awards', en: 'Honors & Awards', zh: '荣誉与奖项', items: [
-    ['Excellent Student Scholarship · Third Class', '优秀学生奖学金三等奖', '2024 – 2025', 'Awarded for the 2024–2025 academic year (top 20%).', '2024–2025 学年优秀学生奖学金（前 20%）。'],
-    ['RoboMaster University Championship', 'RoboMaster 全国大学生机器人大赛', '2025', 'Southern Regional First Prize; National Final Second Prize; Infantry Group Second Prize.', '南部赛区一等奖、全国总决赛二等奖、步兵组二等奖。']
-  ] },
-  { id: 'skills', en: 'Technical Skills', zh: '技术技能', items: [
-    ['Programming & Tools', '编程与工具', '', 'Java, C++, Python · PyTorch, Torchvision · MySQL, PostgreSQL · Verilog, Vivado.', '编程语言：Java、C++、Python；深度学习：PyTorch、Torchvision；数据库：MySQL、PostgreSQL；硬件与嵌入式：Verilog、Vivado。']
-  ] },
-  { id: 'volunteering', en: 'Volunteering', zh: '志愿服务', items: [
-    ['15th National Games of China', '第十五届全国运动会', '2025.11', 'Provided on-site navigation and reception support for athletes and media staff at Shenzhen North Station.', '在深圳北站为运动员及媒体工作人员提供现场引导与接待服务。']
-  ] }
+const introduction = [
+  {
+    id: 'education',
+    en: 'I’m Yuhan Pan, a third-year undergraduate in Computer Science and Technology at SUSTech, expecting to graduate in June 2028. In Spring 2027, I will join the CDS program at the University of California, Berkeley.',
+    zh: '我是 Yuhan Pan，南方科技大学计算机科学与技术专业大三本科生，预计于 2028 年 6 月毕业。2027 年春季，我将赴加州大学伯克利分校参加 CDS 项目。',
+  },
+  {
+    en: 'My research interests lie in computer vision, assistive technology for people who are blind or have low vision, and embodied intelligence. I’m particularly interested in visual perception and interaction for accessible navigation.',
+    zh: '我的研究兴趣包括计算机视觉、面向盲人及低视力人群的辅助技术，以及具身智能，尤其关注视觉感知与交互在辅助导航中的应用。',
+  },
+  {
+    en: 'My experience spans brain MRI classification, accessible AR indoor navigation, and RoboMaster robotics. Through these projects, I have worked on model development, mobile applications, and experimental evaluation, and authored a paper accepted at DCSSE 2026.',
+    zh: '我参与过脑部 MRI 分类、面向视障用户的 AR 室内导航，以及 RoboMaster 机器人项目，积累了模型开发、移动端应用与实验评估经验，并有一篇论文获 DCSSE 2026 录用。',
+  },
 ];
-const headings = sections.map(({id, en}) => ({depth: 2, slug: id, text: en}));
-const introEn = `Hi, I’m Yuhan Pan, a third-year undergraduate studying Computer Science and Technology at SUSTech, expecting to graduate in June 2028. ${personalProfile.introduction.en}`;
-const introZh = `你好，我是 Yuhan Pan，南方科技大学计算机科学与技术专业大三本科生，预计于 2028 年 6 月毕业。${personalProfile.introduction.zh}`;
 ---
-<MainGridLayout title="About Me" headings={headings}>
-  <div class="card-base personal-content resume-profile text-90" data-pagefind-body>
-    <h1 data-label="About Me" data-zh="关于我">About Me</h1>
-    <p class="about-intro" data-label={introEn} data-zh={introZh}>{introEn}</p>
-    <p class="about-intro" data-label="In Spring 2027, I will join the CDS program at the University of California, Berkeley." data-zh="2027 年春季，我将赴加州大学伯克利分校参加 CDS 项目。">In Spring 2027, I will join the CDS program at the University of California, Berkeley.</p>
-    <p><a class="link" href="/projects/" data-label="Explore my research & projects →" data-zh="查看我的研究与项目 →">Explore my research & projects →</a></p>
-    {sections.map(({id, en, zh, items}) => <section id={id} class="notebook-section">
-      <h2 data-label={en} data-zh={zh}>{en}</h2>
-      {items.map(([titleEn, titleZh, date, enText, zhText]) => <article class="resume-entry">
-        <div class="entry-heading"><h3 data-label={titleEn} data-zh={titleZh}>{titleEn}</h3>{date && <p class="entry-side-meta">{date}</p>}</div>
-        <p class="entry-description" data-label={enText} data-zh={zhText}>{enText}</p>
-      </article>)}
-    </section>)}
-  </div>
+<MainGridLayout title="About Me" description="Yuhan Pan, a third-year Computer Science undergraduate at SUSTech, interested in computer vision, assistive navigation, and embodied intelligence.">
+  <section class="card-base personal-content about-summary text-90" data-pagefind-body aria-labelledby="about-heading">
+    <h1 id="about-heading" data-label="About Me" data-zh="关于我">About Me</h1>
+    {introduction.map(({ id, en, zh }) => <p id={id} data-label={en} data-zh={zh}>{en}</p>)}
+    <nav class="about-actions" aria-label="CV and research">
+      <a class="cv-link" href="/cv/yuhan-pan-cv.docx" download="Yuhan-Pan-CV.docx" data-no-swup data-label="Download CV (.docx) ↓" data-zh="下载英文简历（.docx）↓">Download CV (.docx) ↓</a>
+      <a class="research-link" href="/projects/" data-label="Research & Projects →" data-zh="研究与项目 →">Research & Projects →</a>
+    </nav>
+  </section>
 </MainGridLayout>
 <style>
-  h1 { font-size: 30px; font-weight: 600; margin-bottom: 20px; }
-  .about-intro, .entry-description { line-height: 1.9; overflow-wrap: anywhere; }
-  .about-intro { margin-bottom: 16px; }
-  .resume-entry { margin-top: 22px; }
-  .entry-description { margin-top: 10px; }
-  .entry-side-meta { font-size: 14px; opacity: .7; }
-  .notebook-section { scroll-margin-top: 90px; }
-  a { color: var(--primary); }
+  .about-summary { --about-accent: color-mix(in srgb, var(--primary) 60%, #142236); padding: 32px 36px; }
+  :global(.dark) .about-summary { --about-accent: var(--primary); }
+  h1 { font-size: 30px; line-height: 1.3; font-weight: 600; margin-bottom: 24px; }
+  p { font-size: 16px; line-height: 1.9; margin: 0 0 20px; overflow-wrap: anywhere; scroll-margin-top: 90px; }
+  .about-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; }
+  .about-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--about-accent); }
+  .cv-link { padding: 10px 16px; border-radius: 8px; background: var(--btn-regular-bg); }
+  .cv-link:hover { background: var(--btn-regular-bg-hover); }
+  .research-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+  @media(max-width:639px) { .about-summary { padding: 26px 24px; } h1 { font-size: 27px; } }
 </style>

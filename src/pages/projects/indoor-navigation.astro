@@ -7,7 +7,7 @@ const projectTitle = {
 };
 const projectParagraphs = [
   {
-    zh: '这项南方科技大学创新实践课题由 Jiang Liu 教授指导，探索如何将室内视觉定位与增强现实交互结合，为视障用户提供更直观的空间引导。系统通过照片匹配建筑三维地图，再将门牌与路线叠加到手机相机画面中。我主要负责移动端界面、导航交互，以及后续的跨设备适配与实地验证。',
+    zh: '这项南方科技大学创新实践课题由刘江教授指导，探索如何将室内视觉定位与增强现实交互结合，为视障用户提供更直观的空间引导。系统通过照片匹配建筑三维地图，再将门牌与路线叠加到手机相机画面中。我主要负责移动端界面、导航交互，以及后续的跨设备适配与实地验证。',
     en: 'Advised by Prof. Jiang Liu at SUSTech, this innovation practice project explores how visual localization and augmented reality can support indoor wayfinding for visually impaired users. The system matches photos to a 3D building map and overlays room labels and routes on the camera view. My work focuses on the mobile interface, navigation interaction, cross-device adaptation, and field evaluation.',
   },
   {
@@ -35,7 +35,9 @@ const projectParagraphs = [
 <MainGridLayout title="Indoor Navigation"><div class="detail-wrapper text-90"><a class="back-link" href="/projects/" data-label="← Research & Projects" data-zh="← 返回研究与项目">← Research & Projects</a><article id="indoor-navigation" class="card-base project-detail" data-project-tags="android arcore openvins hloc ios arkit realitykit sfm accessibility" data-pagefind-body aria-labelledby="indoor-navigation-title">
   <div class="featured-project-content blank-project-copy">
     <h3 id="indoor-navigation-title" data-label={projectTitle.en} data-zh={projectTitle.zh}>{projectTitle.en}</h3>
-    {projectParagraphs.map(({ en, zh }) => <p class="project-description" data-label={en} data-zh={zh}>{en}</p>)}
+    {projectParagraphs.map(({ en, zh }, index) => index === 0 ? (
+      <p class="project-description"><span data-label={en.split('Prof. Jiang Liu')[0]} data-zh={zh.split('刘江教授')[0]}>{en.split('Prof. Jiang Liu')[0]}</span><a class="advisor-link" href="https://faculty.sustech.edu.cn/?tagid=liuj&iscss=1&snapid=1&orderby=date&go=2" target="_blank" rel="noopener noreferrer" data-no-swup data-label="Prof. Jiang Liu" data-zh="刘江教授">Prof. Jiang Liu</a><span data-label={en.split('Prof. Jiang Liu')[1]} data-zh={zh.split('刘江教授')[1]}>{en.split('Prof. Jiang Liu')[1]}</span></p>
+    ) : <p class="project-description" data-label={en} data-zh={zh}>{en}</p>)}
     <p class="demo-note" data-label="Field-test screenshots will be added." data-zh="后续将补充实测演示图。">Field-test screenshots will be added.</p>
   </div>
 </article></div></MainGridLayout>
@@ -58,4 +60,10 @@ const projectParagraphs = [
 
 <style>
   .project-detail .demo-note { font-size: 13px; margin-top: 24px; }
+</style>
+
+<style>
+  .advisor-link { color: color-mix(in srgb, var(--primary) 60%, #142236); text-decoration: underline; text-underline-offset: 3px; }
+  :global(.dark) .advisor-link { color: var(--primary); }
+  .advisor-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
 </style>

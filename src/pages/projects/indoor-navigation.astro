@@ -35,6 +35,7 @@ const projectParagraphs = [
 <MainGridLayout title="Indoor Navigation"><div class="detail-wrapper text-90"><a class="back-link" href="/projects/" data-label="← Research & Projects" data-zh="← 返回研究与项目">← Research & Projects</a><article id="indoor-navigation" class="card-base project-detail" data-project-tags="android arcore openvins hloc ios arkit realitykit sfm accessibility" data-pagefind-body aria-labelledby="indoor-navigation-title">
   <div class="featured-project-content blank-project-copy">
     <h3 id="indoor-navigation-title" data-label={projectTitle.en} data-zh={projectTitle.zh}>{projectTitle.en}</h3>
+    <div class="navigation-code-links"><a class="navigation-code-link" href="https://github.com/Kelsey-tsrhr/hello_ar_java" target="_blank" rel="noopener noreferrer" data-no-swup data-label="GitHub code ↗" data-zh="GitHub 代码仓库 ↗">GitHub code ↗</a></div>
     {projectParagraphs.map(({ en, zh }, index) => index === 0 ? (
       <p class="project-description"><span data-label={en.split('Prof. Jiang Liu')[0]} data-zh={zh.split('刘江教授')[0]}>{en.split('Prof. Jiang Liu')[0]}</span><a class="advisor-link" href="https://faculty.sustech.edu.cn/?tagid=liuj&iscss=1&snapid=1&orderby=date&go=2" target="_blank" rel="noopener noreferrer" data-no-swup data-label="Prof. Jiang Liu" data-zh="刘江教授">Prof. Jiang Liu</a><span data-label={en.split('Prof. Jiang Liu')[1]} data-zh={zh.split('刘江教授')[1]}>{en.split('Prof. Jiang Liu')[1]}</span></p>
     ) : <p class="project-description" data-label={en} data-zh={zh}>{en}</p>)}
@@ -66,4 +67,12 @@ const projectParagraphs = [
   .advisor-link { color: color-mix(in srgb, var(--primary) 60%, #142236); text-decoration: underline; text-underline-offset: 3px; }
   :global(.dark) .advisor-link { color: var(--primary); }
   .advisor-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
+</style>
+
+<style>
+ .navigation-code-links { margin: 18px 0 0; }
+ .navigation-code-link { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 8px; background: var(--btn-regular-bg); color: color-mix(in srgb, var(--primary) 60%, #142236); font-size: 14px; font-weight: 600; }
+ :global(.dark) .navigation-code-link { color: var(--primary); }
+ .navigation-code-link:hover { background: var(--btn-regular-bg-hover); text-decoration: underline; text-underline-offset: 4px; }
+ .navigation-code-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 </style>

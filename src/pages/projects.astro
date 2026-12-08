@@ -41,6 +41,7 @@ import BrainTumorLinks from '../components/BrainTumorLinks.astro';
             <li data-label="iOS prototype modules using ARKit" data-zh="基于 ARKit 的 iOS 原型模块">iOS prototype modules using ARKit</li>
           </ul>
         </div>
+    <div class="navigation-code-links"><a class="navigation-code-link" href="https://github.com/Kelsey-tsrhr/hello_ar_java" target="_blank" rel="noopener noreferrer" data-no-swup data-label="GitHub code ↗" data-zh="GitHub 代码仓库 ↗">GitHub code ↗</a></div>
         <a class="detail-link" href="/projects/indoor-navigation/" data-label="Explore the project →" data-zh="查看项目详情 →">Explore the project →</a>
       </article>
     </div>
@@ -72,4 +73,12 @@ import BrainTumorLinks from '../components/BrainTumorLinks.astro';
   a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 3px; }
   @media(max-width:767px) { .research-cards { grid-template-columns: minmax(0,1fr); } }
   @media(max-width:639px) { .overview-header,.research-card { padding: 24px; } h1 { font-size: 27px; } h2 { font-size: 22px; } }
+</style>
+
+<style>
+ .navigation-code-links { margin: 18px 0 0; }
+ .navigation-code-link { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 8px; background: var(--btn-regular-bg); color: color-mix(in srgb, var(--primary) 60%, #142236); font-size: 14px; font-weight: 600; }
+ :global(.dark) .navigation-code-link { color: var(--primary); }
+ .navigation-code-link:hover { background: var(--btn-regular-bg-hover); text-decoration: underline; text-underline-offset: 4px; }
+ .navigation-code-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 </style>
